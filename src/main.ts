@@ -49,7 +49,7 @@ if (form) {
 }
 function syncLanguageLinks() {
   for (const link of document.querySelectorAll<HTMLAnchorElement>(
-    ".languages a",
+    ".languages a, .footLanguages a",
   )) {
     link.hash = location.hash;
     link.search = "";
@@ -65,3 +65,18 @@ function slugForContact() {
 window.addEventListener("hashchange", syncLanguageLinks);
 form?.querySelector("select")?.addEventListener("change", syncLanguageLinks);
 syncLanguageLinks();
+const filters = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+function filterByMaker(key: string) {
+  filters.forEach((b) =>
+    b.setAttribute("aria-pressed", String(b.dataset.filter === key)),
+  );
+  document
+    .querySelectorAll<HTMLElement>("[data-maker]")
+    .forEach(
+      (item) => (item.hidden = key !== "all" && key !== item.dataset.maker),
+    );
+}
+filters.forEach((b) => (b.onclick = () => filterByMaker(b.dataset.filter!)));
+document
+  .querySelectorAll<HTMLElement>("[data-show]")
+  .forEach((a) => (a.onclick = () => filterByMaker(a.dataset.show!)));

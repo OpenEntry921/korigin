@@ -3,10 +3,11 @@ import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { preview } from "vite";
+const port = Number(process.env.TEST_PORT || 4183);
 const server = await preview({
-  preview: { host: "127.0.0.1", port: 4183, strictPort: true },
+  preview: { host: "127.0.0.1", port, strictPort: true },
 });
-const origin = "http://127.0.0.1:4183";
+const origin = "http://127.0.0.1:" + port;
 const base = origin + (process.env.BASE_PATH || "/");
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || "/usr/bin/chromium",
@@ -34,7 +35,14 @@ try {
     const items = await page
       .locator(".row")
       .evaluateAll((as) => as.map((a) => a.href));
-    assert.equal(items.length, 4);
+    assert.equal(items.length, 8);
+    for (const maker of ["solraewon", "yangju", "all"]) {
+      await page.locator('[data-filter="' + maker + '"]').click();
+      assert.equal(
+        await page.locator(".row:visible").count(),
+        maker === "all" ? 8 : 4,
+      );
+    }
     for (const url of [root, ...items]) {
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.goto(url);
@@ -68,7 +76,7 @@ try {
         .locator("a")
         .evaluateAll((as) => as.map((a) => a.href)))
         links.add(a);
-      for (const width of [1440, 768, 390, 320]) {
+      for (const width of [1440, 1280, 768, 390, 375, 320]) {
         await page.setViewportSize({ width, height: 900 });
         assert.ok(
           await page.evaluate(
@@ -76,13 +84,34 @@ try {
           ),
           url + " " + width,
         );
-        if (process.env.CAPTURE && url === base)
+        if (
+          process.env.CAPTURE &&
+          (width === 1440 || width === 390) &&
+          (url === root || (root === base && url.includes("solraewon-")))
+        ) {
+          const name =
+            url === root
+              ? await page.locator("html").getAttribute("lang")
+              : url.split("/").at(-2);
           await page.screenshot({
-            path: "/tmp/k" + width + ".png",
+            path: "/tmp/caps/" + name + width + ".jpg",
+            type: "jpeg",
+            quality: 86,
             fullPage: true,
           });
+        }
+      }
+      if (url !== root) {
+        if (url.includes("solraewon-"))
+          assert.equal(await page.locator("dl div").count(), 5);
+        await page.locator("article .btn").first().click();
+        assert.equal(
+          await page.locator("select").inputValue(),
+          url.split("/").at(-2),
+        );
       }
     }
+    await page.goto(items.at(-1));
     await page.locator("article .btn").click();
     assert.equal(
       await page.locator("select").inputValue(),
@@ -109,11 +138,11 @@ try {
         .includes("buyer@example.com"),
     );
   }
-  assert.equal(visited.size, 15);
+  assert.equal(visited.size, 27);
   assert.deepEqual(errors, []);
   console.log(
     visited.size,
-    "pages x 4 widths,",
+    "pages x 6 widths,",
     links.size,
     "links, 3 mobile menu and inquiry flows passed",
   );
