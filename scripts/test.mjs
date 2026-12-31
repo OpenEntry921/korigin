@@ -1,3 +1,4 @@
+import { testSlider } from "./slider.mjs";
 import AxeBuilder from "@axe-core/playwright";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
@@ -49,6 +50,7 @@ try {
       const ids = await page.evaluate(async () => {
         await Promise.all(
           [...document.images].map((i) => {
+            if (!i.hasAttribute("src") && i.dataset.src) i.src = i.dataset.src;
             i.loading = "eager";
             return i.decode();
           }),
@@ -139,6 +141,7 @@ try {
     );
   }
   assert.equal(visited.size, 27);
+  await testSlider(browser, base);
   assert.deepEqual(errors, []);
   console.log(
     visited.size,

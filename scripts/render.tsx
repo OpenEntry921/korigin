@@ -1,3 +1,4 @@
+import { slides, controls } from "../src/data/showcase";
 import { portfolio } from "../src/locales/portfolio";
 import { renderToStaticMarkup } from "react-dom/server";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -255,26 +256,87 @@ for (const l of languages) {
               </article>
             ) : (
               <>
-                <section className="hero">
-                  <img
-                    src={asset("solraewon/scene")}
-                    alt={featured.copy[l][0]}
-                    fetchPriority="high"
-                  />
-                  <div className="wrap">
-                    <small>Food &amp; Beverage Trading</small>
-                    <h1>{u.hero}</h1>
-                    <p className="lead">{t.lead}</p>
-                    <div className="actions">
-                      <a className="btn light" href={productUrl(featured)}>
-                        {featured.copy[l][0]} ↗
-                      </a>
-                      <a className="link" href="#products">
-                        {u.all} ↓
-                      </a>
-                      <a className="link" href="#contact">
-                        {labels[5]} ↗
-                      </a>
+                <section className="showcase" aria-label={u.all}>
+                  <h1 className="wrap">{u.hero}</h1>
+                  {slides.map(
+                    ({ item, scene, photo, tone, ms, ...copy }, i) => {
+                      const name = item.copy[l][0],
+                        url = productUrl(item),
+                        src = scene ? asset(scene) : base + photo;
+                      return (
+                        <div
+                          key={item.slug}
+                          className="slide"
+                          data-ms={ms ?? 5000}
+                          inert={i !== 0}
+                          style={{ backgroundColor: tone }}
+                        >
+                          <a
+                            className={
+                              "visual" +
+                              (scene?.startsWith("hero/")
+                                ? " scene portrait"
+                                : scene
+                                  ? " scene"
+                                  : "")
+                            }
+                            href={url}
+                            style={{ color: tone }}
+                          >
+                            <img
+                              src={i === 0 ? src : undefined}
+                              data-src={src}
+                              data-fallback={base + photo}
+                              alt={name}
+                              fetchPriority={i === 0 ? "high" : "low"}
+                            />
+                          </a>
+                          <div className="wrap pitch">
+                            <small>
+                              {manufacturers[item.maker][l]}　 /　{kind(item)}
+                            </small>
+                            <h2>
+                              <a href={url}>{name}</a>
+                            </h2>
+                            <p>{copy[l]}</p>
+                            <div className="actions">
+                              <a className="btn light" href={url}>
+                                {t.view} ↗
+                              </a>
+                              <a
+                                className="link"
+                                href={
+                                  root + "?product=" + item.slug + "#contact"
+                                }
+                              >
+                                {labels[5]} ↗
+                              </a>
+                              <a className="link" href="#products">
+                                {u.all} ↓
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    },
+                  )}
+                  <div className="wrap deck" hidden>
+                    <div className="rail">
+                      <span className="counter" aria-live="off">
+                        01 / {String(slides.length).padStart(2, "0")}
+                      </span>
+                      <div className="track">
+                        <div />
+                      </div>
+                      <button aria-label={controls[l][0]}>←</button>
+                      <button
+                        aria-label={controls[l][2]}
+                        data-play={controls[l][3]}
+                        data-pause={controls[l][2]}
+                      >
+                        Ⅱ
+                      </button>
+                      <button aria-label={controls[l][1]}>→</button>
                     </div>
                   </div>
                 </section>
