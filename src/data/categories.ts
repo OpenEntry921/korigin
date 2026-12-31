@@ -1,4 +1,10 @@
 export const categories = {
-  beverages: ["makgeolli", "traditional-liquor", "craft-beverages"],
+  beverages: [
+    "makgeolli",
+    "liqueur",
+    "distilled",
+    "traditional-liquor",
+    "craft-beverages",
+  ],
   food: ["premium", "fermented", "processed", "specialty"],
 } as const;

@@ -1,8 +1,12 @@
 import type { categories } from "./categories";
 import type { Language, manufacturers } from "./manufacturers";
 type Product = {
+  featured?: boolean;
   slug: string;
-  category: (typeof categories)[keyof typeof categories][number];
+  category: Exclude<
+    (typeof categories)["beverages"][number],
+    "craft-beverages"
+  >;
   maker: keyof typeof manufacturers;
   ml: number;
   abv: string;
@@ -30,6 +34,119 @@ function ingredients(...keys: (keyof typeof components)[]) {
   return { ja: list(0), en: list(1), ko: list(2) };
 }
 export const products: Product[] = [
+  {
+    slug: "solraewon-malgeun-songi",
+    featured: true,
+    maker: "solraewon",
+    category: "liqueur",
+    ml: 360,
+    abv: "19.5",
+    photo: "images/solraewon/malgeun-songi.webp",
+    copy: {
+      ja: [
+        "マルグンソンイ",
+        "天然松茸のほのかな香りを楽しむ、韓国のリキュールです。",
+        "力強い松茸の香りを控えめに仕上げ、口当たりはまろやか。",
+        "白身魚の刺身、塩焼き、きのこの炭火焼き",
+      ],
+      ko: [
+        "맑은송이",
+        "자연산 송이의 은은한 향을 담은 한국 리큐르입니다.",
+        "강한 송이 향이 부담스러운 분도 향을 부드럽게 즐길 수 있도록 빚었습니다.",
+        "흰살생선회, 생선 소금구이, 숯불 버섯구이",
+      ],
+      en: [
+        "Malgeun Songi",
+        "A Korean liqueur with a delicate fragrance of wild matsutake.",
+        "A soft texture and a restrained aroma for those who prefer a subtler expression of matsutake.",
+        "White fish sashimi, salt-grilled fish or charcoal-grilled mushrooms",
+      ],
+    },
+  },
+  {
+    slug: "solraewon-jayeon-songiju",
+    maker: "solraewon",
+    category: "liqueur",
+    ml: 720,
+    abv: "18",
+    photo: "images/solraewon/jayeon-songiju.webp",
+    copy: {
+      ja: [
+        "チャヨンソンイジュ",
+        "収穫後の松茸の香りを保つ研究から生まれた、ソルレウォン初のお酒です。",
+        "天然松茸を10年熟成。深い香りと旨みが広がります。",
+        "松茸ご飯、鶏の炭火焼き",
+      ],
+      ko: [
+        "자연송이주",
+        "수확한 송이의 향을 오래 보존하는 연구에서 탄생한 솔래원의 첫 술입니다.",
+        "자연산 송이를 10년간 숙성해 깊은 향과 감칠맛을 담았습니다.",
+        "송이밥, 숯불 닭구이",
+      ],
+      en: [
+        "Jayeon Songiju",
+        "Solraewon’s first release grew out of research into preserving the scent of freshly picked matsutake.",
+        "Wild matsutake aged for ten years lends a deep aroma and a savory finish.",
+        "Matsutake rice or charcoal-grilled chicken",
+      ],
+    },
+  },
+  {
+    slug: "solraewon-malgeun-gangwon",
+    maker: "solraewon",
+    category: "distilled",
+    ml: 360,
+    abv: "19.5",
+    photo: "images/solraewon/malgeun-gangwon.webp",
+    copy: {
+      ja: [
+        "マルグンガンウォン",
+        "金剛山から流れる水を使い、低温でろ過した蒸留酒です。",
+        "松茸エキスをわずかに加え、香りを抑えて滑らかな口当たりに。",
+        "焼き鳥、豚肉の炭火焼き",
+      ],
+      ko: [
+        "맑은강원",
+        "금강산에서 흘러오는 물로 빚어 저온 여과한 일반증류주입니다.",
+        "송이 추출액을 소량 더해 향보다 부드러운 목넘김에 집중했습니다.",
+        "닭꼬치, 숯불 돼지구이",
+      ],
+      en: [
+        "Malgeun Gangwon",
+        "A cold-filtered spirit made with water flowing from Mount Geumgang.",
+        "A touch of matsutake extract gives a smooth texture with very little mushroom aroma.",
+        "Yakitori or grilled pork",
+      ],
+    },
+  },
+  {
+    slug: "solraewon-dmz",
+    maker: "solraewon",
+    category: "traditional-liquor",
+    ml: 450,
+    abv: "25",
+    photo: "images/solraewon/dmz.webp",
+    copy: {
+      ja: [
+        "DMZ",
+        "平和への願いを込め、非武装地帯から流れる水で仕込んだお酒です。",
+        "山で栽培した高麗人参、天然松茸、在来種のミツバチの蜂蜜をブレンド。",
+        "牛カルビ焼き、根菜のロースト",
+      ],
+      ko: [
+        "DMZ",
+        "평화를 염원하며 비무장지대에서 흘러온 물로 빚었습니다.",
+        "산양산삼과 자연산 송이, 토종벌꿀을 블렌딩했습니다.",
+        "소갈비구이, 구운 뿌리채소",
+      ],
+      en: [
+        "DMZ",
+        "Made with water flowing from Korea’s demilitarized zone, this drink pays tribute to peace.",
+        "The blend combines mountain-grown ginseng, wild matsutake and honey from native bees.",
+        "Grilled beef ribs or roasted root vegetables",
+      ],
+    },
+  },
   {
     slug: "byeolsan-standard",
     photo: "images/products/standard.webp",
