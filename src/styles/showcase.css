@@ -1,0 +1,266 @@
+.showcase {
+  position: relative;
+  isolation: isolate;
+  height: clamp(620px, 78svh, 830px);
+  color: var(--paper);
+  background: #10271c;
+  touch-action: pan-y pinch-zoom;
+}
+.showcase h1,
+.deck,
+.pitch {
+  position: absolute;
+  inset-inline: 0;
+}
+.showcase h1,
+.deck {
+  z-index: 2;
+}
+.showcase h1 {
+  top: 9%;
+  font-size: 17px;
+  letter-spacing: 0.04em;
+  font-weight: 400;
+  pointer-events: none;
+}
+.slide,
+.visual {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.slide {
+  opacity: 1;
+  transition: opacity 0.9s;
+}
+.slide[inert] {
+  opacity: 0;
+  pointer-events: none;
+}
+.visual {
+  left: 49%;
+  background: radial-gradient(ellipse at 55% 55%, #fff4ce8c, transparent 69%);
+}
+.visual:not(.scene):before {
+  content: "";
+  position: absolute;
+  width: 60%;
+  aspect-ratio: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid #f8e4bb55;
+  box-shadow:
+    0 0 0 35px #fff5cf07,
+    0 0 0 90px #fff5cf06;
+}
+.visual img {
+  height: 100%;
+  object-fit: contain;
+  padding: 9% 7%;
+  filter: drop-shadow(12px 25px 21px #110d0759);
+}
+.scene img {
+  object-fit: cover;
+  object-position: 50% 54%;
+  padding: 0;
+  filter: none;
+}
+.scene:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, currentColor, transparent 37%);
+}
+.pitch {
+  top: 26%;
+  pointer-events: none;
+  transition:
+    opacity 0.45s 0.35s,
+    transform 0.5s 0.35s;
+}
+.pitch a {
+  pointer-events: auto;
+}
+.slide[inert] .pitch {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: none;
+}
+.pitch h2 {
+  color: inherit;
+  font-size: clamp(32px, 4vw, 74px);
+  line-height: 1.16;
+  max-width: 49%;
+  min-height: 2.32em;
+  display: flex;
+  align-items: center;
+  margin: 20px 0;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.pitch p {
+  font-size: clamp(16px, 1.3vw, 22px);
+  max-width: 49%;
+  line-height: 1.5;
+  margin: 0;
+}
+.pitch .actions {
+  position: absolute;
+  top: clamp(245px, 19vw, 340px);
+  width: 50%;
+}
+.deck {
+  bottom: 7%;
+  pointer-events: none;
+}
+.rail {
+  display: flex;
+  align-items: center;
+  width: min(450px, 46%);
+  pointer-events: auto;
+  gap: 4px;
+}
+.rail button {
+  background: none;
+  color: inherit;
+  font-size: 21px;
+  border: none;
+  width: 44px;
+  height: 44px;
+}
+.counter {
+  white-space: nowrap;
+  font: 14px monospace;
+  letter-spacing: 0.1em;
+}
+.track {
+  height: 2px;
+  flex: 1;
+  margin: 0 12px;
+  background: #ffffff45;
+}
+.track div {
+  height: 100%;
+  background: #eed69a;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+@media (max-width: 1020px) {
+  .pitch .actions {
+    gap: 12px;
+  }
+  .pitch .actions a {
+    font-size: 13px;
+  }
+  .pitch .btn {
+    padding: 14px;
+  }
+}
+@media (max-width: 760px) {
+  .showcase {
+    height: clamp(700px, 94svh, 880px);
+  }
+  .showcase h1 {
+    top: 26px;
+    font-size: 13px;
+  }
+  .pitch {
+    top: 72px;
+  }
+  .pitch h2 {
+    font-size: clamp(25px, 7vw, 34px);
+    max-width: none;
+    margin: 10px 0;
+    min-height: 2.32em;
+  }
+  .pitch p {
+    font-size: 14px;
+    max-width: none;
+  }
+  .visual {
+    inset: 235px 0 150px;
+  }
+  .visual img {
+    padding: 16px;
+  }
+  .scene img {
+    padding: 0;
+    object-position: center 56%;
+  }
+  .scene:after {
+    background: linear-gradient(
+      currentColor,
+      transparent 18%,
+      transparent 83%,
+      currentColor
+    );
+  }
+  .pitch .actions {
+    top: calc(clamp(700px, 94svh, 880px) - 205px);
+    width: 100%;
+    gap: 10px;
+  }
+  .pitch .actions a {
+    font-size: 12px;
+  }
+  .pitch .btn {
+    padding: 13px 10px;
+  }
+  .deck {
+    bottom: 12px;
+  }
+  .rail {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slide,
+  .pitch {
+    transition: none;
+  }
+}
+.portrait::before {
+  content: "";
+  position: absolute;
+  inset: -32px;
+  background: var(--photo) center/cover;
+  filter: blur(24px);
+}
+.portrait img {
+  position: relative;
+  object-fit: contain;
+  width: auto;
+  max-width: 100%;
+  margin: auto;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 18%,
+    #000 82%,
+    transparent
+  );
+}
+.visual img[hidden] {
+  display: none;
+}
+.rail button {
+  font-family: Arial, sans-serif;
+}
+@media (min-width: 761px) and (max-width: 950px) {
+  .pitch h2 {
+    font-size: 30px;
+  }
+  .pitch .actions {
+    top: 240px;
+  }
+}
+@media (min-width: 1600px) {
+  .pitch .actions {
+    top: 300px;
+  }
+  .pitch h2 {
+    font-size: 62px;
+  }
+}

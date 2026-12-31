@@ -80,3 +80,6 @@ filters.forEach((b) => (b.onclick = () => filterByMaker(b.dataset.filter!)));
 document
   .querySelectorAll<HTMLElement>("[data-show]")
   .forEach((a) => (a.onclick = () => filterByMaker(a.dataset.show!)));
+import { start } from "./showcase";
+const showcase = document.querySelector<HTMLElement>(".showcase");
+if (showcase) start(showcase);
